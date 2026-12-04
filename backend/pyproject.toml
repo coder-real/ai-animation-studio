@@ -1,0 +1,19 @@
+[project]
+name = "ai-animation-studio-backend"
+version = "0.1.0"
+description = "Local production engine for AI Animation Studio (FastAPI + SQLite)"
+requires-python = ">=3.11"
+
+# Dependencies are managed via requirements.txt / requirements-dev.txt so the
+# Windows desktop install path stays simple (pip install -r ...). This file
+# carries metadata and tool configuration only.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning:keyring.*",
+    # Starlette 1.10 nudges toward httpx2 for TestClient; httpx 0.29 is the
+    # pinned, supported client for this milestone. Revisit in Milestone 10.
+    "ignore:Using `httpx` with `starlette.testclient`",
+]

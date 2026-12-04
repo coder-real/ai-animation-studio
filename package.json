@@ -1,0 +1,25 @@
+{
+  "name": "ai-animation-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local AI-powered animation production studio — Electron + React/TypeScript + Python/FastAPI + SQLite",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "concurrently -k -n backend,frontend -c blue,magenta \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "node scripts/run-backend.mjs",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:desktop": "node scripts/dev-desktop.mjs",
+    "build": "npm --prefix frontend run build",
+    "start": "npm run build && electron .",
+    "test": "node scripts/run-tests.mjs",
+    "test:backend": "node scripts/run-backend-tests.mjs",
+    "test:frontend": "npm --prefix frontend test",
+    "test:electron": "node --test electron/lib/backend.test.cjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "10.1.0",
+    "electron": "45.6.1"
+  }
+}

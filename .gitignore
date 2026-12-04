@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build output
+dist/
+release/
+frontend/coverage/
+*.tsbuildinfo
+
+# Runtime data (local production database, media, logs, secrets)
+data/
+*.log
+
+# Local configuration / secrets — never commit
+.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Arena workspace artifacts
+Unselected files/
+.arena/
